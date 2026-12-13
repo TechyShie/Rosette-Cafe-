@@ -1,0 +1,158 @@
+
+.location-map {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #EDE5D8;
+  z-index: 0;
+}
+
+.location-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+}
+
+/* Custom Rosette marker */
+.rosette-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.rosette-marker {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--coffee);
+  color: var(--cream);
+  border: 3px solid var(--white);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 3px 10px rgba(69, 40, 21, 0.3);
+}
+
+.rosette-marker span {
+  font-size: 20px;
+  transform: rotate(45deg);
+}
+
+/* Popup card */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 5px 25px rgba(69, 40, 21, 0.14);
+}
+
+.leaflet-popup-content {
+  width: 245px !important;
+  margin: 17px !important;
+}
+
+.map-popup-category {
+  color: var(--barley);
+  font-size: 0.58rem;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+
+.map-popup h3 {
+  color: var(--coffee);
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.map-popup-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.map-popup-rating strong {
+  color: var(--coffee);
+  font-size: 0.85rem;
+}
+
+.map-popup-rating span {
+  color: var(--barley);
+  font-size: 0.85rem;
+}
+
+.map-popup-rating small {
+  color: #968777;
+  font-size: 0.58rem;
+}
+
+.map-popup-type,
+.map-popup-address {
+  color: #806f62;
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+.map-popup-hours {
+  border-top: 1px solid rgba(69, 40, 21, 0.13);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
+.map-popup-hours strong {
+  color: var(--coffee);
+  font-size: 0.7rem;
+}
+
+.map-popup-hours p {
+  color: #806f62;
+  font-size: 0.68rem;
+  line-height: 1.7;
+}
+
+.map-popup > a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--peru);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.map-popup > a:hover {
+  color: var(--barley);
+}
+
+@media (max-width: 900px) {
+  .location-map {
+    height: 350px;
+  }
+}
+
+@media (max-width: 650px) {
+  .location-map {
+    height: 280px;
+  }
+}
+
+.location-map iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.map-open-link:hover {
+  background: var(--cream);
+}
+
+.map-open-link {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 9px 13px;
+  background: var(--white);
+  color: var(--coffee);
+  font-size: 0.7rem;
+  box-shadow: 0 3px 12px rgba(69, 40, 21, 0.12);
+}
