@@ -1,4 +1,28 @@
+import { LuCoffee, LuCroissant, LuArmchair, LuHeartHandshake } from 'react-icons/lu';
 import './BrandValues.css';
+
+const values = [
+  {
+    icon: LuCoffee,
+    title: 'Coffee, made with care',
+    text: 'Thoughtfully brewed, always. Every cup deserves a little care.',
+  },
+  {
+    icon: LuCroissant,
+    title: 'Fresh Little Indulgences',
+    text: 'Freshly baked treats and sweet moments worth slowing down for.',
+  },
+  {
+    icon: LuArmchair,
+    title: 'A Place to Unwind',
+    text: 'A welcoming little corner where you can simply be yourself.',
+  },
+  {
+    icon: LuHeartHandshake,
+    title: 'Little Moments, Shared',
+    text: 'Because the simplest moments often become the sweetest memories.',
+  },
+];
 
 function BrandValues() {
   return (
@@ -13,29 +37,15 @@ function BrandValues() {
       </div>
 
       <div className="values-grid">
-        <article className="value-card">
-          <div className="value-number">01</div>
-          <h3>Coffee, made with care</h3>
-          <p>Thoughtfully brewed, always. Every cup deserves a little care.</p>
-        </article>
-
-        <article className="value-card">
-          <div className="value-number">02</div>
-          <h3>Fresh Little Indulgences</h3>
-          <p>Freshly baked treats and sweet moments worth slowing down for.</p>
-        </article>
-
-        <article className="value-card">
-          <div className="value-number">03</div>
-          <h3>A Place to Unwind</h3>
-          <p>A welcoming little corner where you can simply be yourself.</p>
-        </article>
-
-        <article className="value-card">
-          <div className="value-number">04</div>
-          <h3>Little Moments, Shared</h3>
-          <p>Because the simplest moments often become the sweetest memories.</p>
-        </article>
+        {values.map(({ icon: Icon, title, text }) => (
+          <article className="value-card" key={title}>
+            <div className="value-icon">
+              <Icon aria-hidden="true" strokeWidth={1.5} />
+            </div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
