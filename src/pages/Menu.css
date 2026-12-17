@@ -23,7 +23,7 @@
   outline: none;
   overflow: hidden;
   padding: 12px 20px;
-  touch-action: none;
+  overscroll-behavior-x: contain;
 }
 
 .menu-book-container {
@@ -33,7 +33,13 @@
   width: 100%;
   flex: 1;
   min-height: 0;
+  /* Lets the mobile book measure the space it really has (cqw / cqh) */
+  container-type: size;
 }
+
+/* ========================================
+   BOOK STRUCTURE
+======================================== */
 
 .menu-book {
   position: relative;
@@ -41,18 +47,40 @@
   align-items: stretch;
   justify-content: center;
   transform-style: preserve-3d;
+  perspective: 1800px;
   filter: drop-shadow(0 14px 24px rgba(69, 40, 21, 0.16));
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
-
-/* ========================================
-   DESKTOP BOOK
-======================================== */
 
 .menu-book--desktop {
   height: min(78dvh, 66vw, 780px);
   max-width: 100%;
   aspect-ratio: 4 / 3;
+  transition: transform 760ms cubic-bezier(0.65, 0, 0.35, 1);
 }
+
+/* Closed on the cover: only the right half is filled */
+.menu-book--desktop.menu-book--at-cover {
+  transform: translateX(-25%);
+}
+
+/* Lone last page: only the left half is filled */
+.menu-book--desktop.menu-book--at-end {
+  transform: translateX(25%);
+}
+
+/* Fit inside both the width and the height, always exactly 2:3.
+   The width is set from whichever limit is reached first. */
+.menu-book--mobile {
+  width: min(100cqw, 100cqh * 2 / 3, 520px);
+  aspect-ratio: 2 / 3;
+}
+
+/* ========================================
+   PAGE ARTWORK
+======================================== */
 
 .menu-page-art {
   position: relative;
@@ -72,6 +100,7 @@
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
+  pointer-events: none;
 }
 
 .menu-page-art--left {
@@ -86,7 +115,23 @@
   box-shadow: inset 8px 0 12px rgba(69, 40, 21, 0.08);
 }
 
-/* Centre book spine */
+/* Standalone cover and mobile pages */
+.menu-page-art--single {
+  border-radius: 5px;
+  box-shadow: 0 8px 22px rgba(69, 40, 21, 0.14);
+}
+
+/* Empty partner page at the end of the menu */
+.menu-page-art--blank {
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* ========================================
+   CENTRE BOOK SPINE
+======================================== */
+
 .menu-book-spine {
   position: absolute;
   z-index: 5;
@@ -104,22 +149,79 @@
   pointer-events: none;
 }
 
+/* ========================================
+   CLICKABLE PAGE EDGES
+======================================== */
+
+.menu-edge {
+  position: absolute;
+  z-index: 7;
+  top: 0;
+  bottom: 0;
+  width: 7%;
+  min-width: 32px;
+  padding: 0;
+  color: var(--coffee);
+  font-size: 1.6rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.menu-edge--left {
+  left: 0;
+  border-radius: 5px 0 0 5px;
+}
+
+.menu-edge--right {
+  right: 0;
+  border-radius: 0 5px 5px 0;
+}
+
+.menu-edge--left:hover {
+  background: linear-gradient(
+    to right,
+    rgba(69, 40, 21, 0.10),
+    transparent
+  );
+}
+
+.menu-edge--right:hover {
+  background: linear-gradient(
+    to left,
+    rgba(69, 40, 21, 0.10),
+    transparent
+  );
+}
+
+/* A small arrow so people can tell the edge is clickable */
+.menu-edge::after {
+  opacity: 0.35;
+  transition: opacity 180ms ease;
+}
+
+.menu-edge--left::after {
+  content: "‹";
+}
+
+.menu-edge--right::after {
+  content: "›";
+}
+
+.menu-edge:hover::after,
+.menu-edge:focus-visible::after {
+  opacity: 1;
+}
+
+.menu-edge:focus-visible {
+  outline: 2px solid var(--barley);
+  outline-offset: -3px;
+}
 
 /* ========================================
    REALISTIC PAGE TURN
 ======================================== */
-
-.menu-book {
-  position: relative;
-  transform-style: preserve-3d;
-  /* The flipper is a direct child of the book, so perspective goes here. */
-  perspective: 1800px;
-}
-
-.menu-page-art--single {
-  border-radius: 5px;
-  box-shadow: 0 8px 22px rgba(69, 40, 21, 0.14);
-}
 
 .menu-page-flipper {
   position: absolute;
@@ -150,9 +252,9 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  background: var(--white);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background: var(--white);
 }
 
 .menu-page-flipper-face img {
@@ -162,6 +264,7 @@
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
+  pointer-events: none;
 }
 
 .menu-page-flipper-front {
@@ -171,6 +274,14 @@
 .menu-page-flipper-back {
   transform: rotateY(180deg);
   border-radius: 5px 0 0 5px;
+}
+
+.menu-page-flipper--backward .menu-page-flipper-front {
+  border-radius: 5px 0 0 5px;
+}
+
+.menu-page-flipper--backward .menu-page-flipper-back {
+  border-radius: 0 5px 5px 0;
 }
 
 @keyframes page-turn-forward {
@@ -205,23 +316,13 @@
   }
 }
 
-.menu-page-flipper--backward .menu-page-flipper-front {
-  border-radius: 5px 0 0 5px;
-}
-
-.menu-page-flipper--backward .menu-page-flipper-back {
-  border-radius: 0 5px 5px 0;
-}
-
 /* Mobile: one full page turns at a time */
-
 .menu-page-flipper--mobile {
   left: 0;
   right: auto;
   width: 100%;
 }
 
-/* Both mobile turns hinge on the left edge, like a real page */
 .menu-page-flipper--mobile.menu-page-flipper--forward {
   transform-origin: left center;
   animation-name: page-out-mobile;
@@ -233,24 +334,28 @@
 }
 
 @keyframes page-out-mobile {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(-100deg); }
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(-100deg);
+  }
 }
 
 @keyframes page-in-mobile {
-  from { transform: rotateY(-100deg); }
-  to { transform: rotateY(0deg); }
+  from {
+    transform: rotateY(-100deg);
+  }
+
+  to {
+    transform: rotateY(0deg);
+  }
 }
 
 .menu-page-flipper--mobile .menu-page-flipper-front,
 .menu-page-flipper--mobile .menu-page-flipper-back {
   border-radius: 5px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-page-flipper {
-    animation-duration: 1ms !important;
-  }
 }
 
 /* ========================================
@@ -301,21 +406,6 @@
 }
 
 /* ========================================
-   MOBILE MENU
-======================================== */
-
-.menu-book--mobile {
-  height: min(78dvh, 780px);
-  max-width: 100%;
-  aspect-ratio: 2 / 3;
-}
-
-.menu-page-art--single {
-  border-radius: 5px;
-  box-shadow: 0 8px 22px rgba(69, 40, 21, 0.14);
-}
-
-/* ========================================
    RESPONSIVE ADJUSTMENTS
 ======================================== */
 
@@ -324,9 +414,8 @@
     padding: 8px 12px;
   }
 
-  .menu-book--mobile {
-    height: min(78dvh, 780px);
-    width: auto;
+  .menu-edge {
+    width: 12%;
   }
 
   .menu-controls {
@@ -341,41 +430,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu-book.is-turning-forward .menu-page-art,
-  .menu-book.is-turning-backward .menu-page-art {
-    animation: none;
+  .menu-page-flipper {
+    animation-duration: 1ms !important;
   }
-}
 
-/* Keep the final spread the same size as every other desktop spread */
-.menu-page-art--blank {
-  background: var(--white);
-  pointer-events: none;
-}
-
-/* The last page occupies the left side.
-   The blank page occupies the right side. */
-.menu-page-art--blank.menu-page-art--right {
-  border-radius: 0 5px 5px 0;
-}
-/* Single last page: the empty half takes up space but is invisible */
-.menu-page-art.menu-page-art--blank {
-  background: transparent;
-  box-shadow: none;
-}
-
-/* Slide in step with the page turn (same duration and easing) */
-.menu-book--desktop {
-  transition: transform 760ms cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-/* The page is half the book wide, so a quarter of the book centres it */
-.menu-book--closed {
-  transform: translateX(25%);
-}
-
-@media (prefers-reduced-motion: reduce) {
   .menu-book--desktop {
     transition: none;
   }
+}
+/* Hide the edge arrows while a page is moving */
+.menu-book.is-turning .menu-edge {
+  opacity: 0;
 }

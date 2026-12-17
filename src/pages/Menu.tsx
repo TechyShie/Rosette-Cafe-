@@ -8,6 +8,17 @@ type MenuProps = {
   onItemClick?: (itemId: string) => void;
 };
 
+const coverPage = {
+  id: "cover",
+  title: "Rosette Café Menu Cover",
+  src: "/images/menu-pages/cover.webp",
+  hotspots: [],
+};
+
+const pages = [coverPage, ...menuPages];
+
+type MenuPage = (typeof pages)[number];
+
 function Menu({ onItemClick }: MenuProps) {
   const [activePage, setActivePage] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
@@ -15,10 +26,8 @@ function Menu({ onItemClick }: MenuProps) {
   const [pendingPage, setPendingPage] = useState<number | null>(null);
 
   const isTurning = pendingPage !== null;
-
-  const wheelLocked = useRef(false);
-  const inputLockTimer = useRef<number | null>(null);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const dragStart = useRef<number | null>(null);
+  const dragged = useRef(false);
 
   useEffect(() => {
     const checkScreen = () => setIsMobile(window.innerWidth <= 700);
@@ -26,94 +35,53 @@ function Menu({ onItemClick }: MenuProps) {
     checkScreen();
     window.addEventListener("resize", checkScreen);
 
-    return () => {
-      window.removeEventListener("resize", checkScreen);
-
-      if (inputLockTimer.current !== null) {
-        window.clearTimeout(inputLockTimer.current);
-      }
-    };
+    return () => window.removeEventListener("resize", checkScreen);
   }, []);
 
-  // Load every page image up front so nothing pops in mid-flip.
+  // Preload all page artwork.
   useEffect(() => {
-    menuPages.forEach((page) => {
-      new Image().src = page.src;
+    pages.forEach((page) => {
+      const image = new Image();
+      image.src = page.src;
     });
   }, []);
 
-  const lastPage = menuPages.length - 1;
+  const lastPage = pages.length - 1;
 
-  const spreadStart = isMobile
-    ? activePage
-    : Math.floor(activePage / 2) * 2;
+  // Desktop spreads are [left, right]. The cover is simply a spread with
+  // nothing on the left, so it turns exactly like every other page.
+  // Result: [null, cover], [page1, page2], [page3, page4], [page5, null]
+  const spreads: (MenuPage | null)[][] = [[null, coverPage]];
+  for (let i = 0; i < menuPages.length; i += 2) {
+    spreads.push([menuPages[i], menuPages[i + 1] ?? null]);
+  }
 
-  const targetStart =
-    pendingPage === null
-      ? spreadStart
-      : isMobile
-        ? pendingPage
-        : Math.floor(pendingPage / 2) * 2;
+  // activePage is an index into `pages`; this finds the spread it belongs to.
+  const spreadOf = (page: number) => Math.ceil(page / 2);
+  const currentSpread = spreadOf(activePage);
+  const targetSpread = spreadOf(pendingPage ?? activePage);
 
-  const currentPages = isMobile
-    ? [menuPages[spreadStart]]
-    : menuPages.slice(spreadStart, spreadStart + 2);
+  const canGoBack = activePage > 0;
+  const canGoForward = isMobile
+    ? activePage < lastPage
+    : currentSpread < spreads.length - 1;
 
-  const targetPages = isMobile
-    ? [menuPages[targetStart]]
-    : menuPages.slice(targetStart, targetStart + 2);
+  const triggerTurn = (nextDirection: Direction) => {
+    const step = nextDirection === "forward" ? 1 : -1;
 
-  // The pages lying flat underneath the turning page.
-  // Desktop always has TWO slots (left and right), even if one is empty,
-  // so the book never changes width or shifts position.
-  const basePageSlots = (() => {
-    if (isMobile) {
-      // Forward: the destination waits underneath.
-      // Backward: the current page stays until the old one swings back over it.
-      const page =
-        isTurning && direction === "forward"
-          ? targetPages[0]
-          : currentPages[0];
-
-      return [{ page, side: "menu-page-art--single" }];
-    }
-
-    // While turning, each side shows the page that is NOT covered by the flipper.
-    const leftPage =
-      isTurning && direction === "backward" ? targetPages[0] : currentPages[0];
-    const rightPage =
-      isTurning && direction === "forward" ? targetPages[1] : currentPages[1];
-
-    return [
-      { page: leftPage, side: "menu-page-art--left" },
-      { page: rightPage, side: "menu-page-art--right" },
-    ];
-  })();
-
-  const turnPage = (nextDirection: Direction) => {
     if (isTurning) return;
+    if (step === 1 ? !canGoForward : !canGoBack) return;
 
-    const nextPage =
-      nextDirection === "forward"
-        ? Math.min(spreadStart + (isMobile ? 1 : 2), lastPage)
-        : Math.max(spreadStart - (isMobile ? 1 : 2), 0);
+    let nextPage = activePage + step;
 
-    if (nextPage === spreadStart) return;
+    if (!isMobile) {
+      const nextSpread = currentSpread + step;
+      // First page of that spread (the cover is page 0).
+      nextPage = nextSpread === 0 ? 0 : nextSpread * 2 - 1;
+    }
 
     setDirection(nextDirection);
     setPendingPage(nextPage);
-  };
-
-  const triggerTurn = (nextDirection: Direction) => {
-    if (wheelLocked.current || isTurning) return;
-
-    wheelLocked.current = true;
-    turnPage(nextDirection);
-
-    inputLockTimer.current = window.setTimeout(() => {
-      wheelLocked.current = false;
-      inputLockTimer.current = null;
-    }, 850);
   };
 
   const finishTurn = () => {
@@ -123,42 +91,36 @@ function Menu({ onItemClick }: MenuProps) {
     setPendingPage(null);
   };
 
-  const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
-    const delta =
-      Math.abs(event.deltaY) >= Math.abs(event.deltaX)
-        ? event.deltaY
-        : event.deltaX;
+  // Mouse and touch dragging use the same pointer events.
+  const handlePointerDown = (
+    event: React.PointerEvent<HTMLDivElement>
+  ) => {
+    const target = event.target as HTMLElement;
 
-    if (Math.abs(delta) < 30) return;
+    if (target.closest(".menu-hotspot, .menu-edge")) return;
+    if (event.button !== 0) return;
 
-    event.preventDefault();
-    triggerTurn(delta > 0 ? "forward" : "backward");
+    dragStart.current = event.clientX;
+    dragged.current = false;
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
-  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    const touch = event.touches[0];
+  const handlePointerUp = (
+    event: React.PointerEvent<HTMLDivElement>
+  ) => {
+    if (dragStart.current === null) return;
 
-    touchStart.current = {
-      x: touch.clientX,
-      y: touch.clientY,
-    };
+    const distance = event.clientX - dragStart.current;
+    dragStart.current = null;
+
+    if (Math.abs(distance) < 55) return;
+
+    dragged.current = true;
+    triggerTurn(distance < 0 ? "forward" : "backward");
   };
 
-  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
-    if (!touchStart.current) return;
-
-    const touch = event.changedTouches[0];
-    const deltaX = touch.clientX - touchStart.current.x;
-    const deltaY = touch.clientY - touchStart.current.y;
-
-    touchStart.current = null;
-
-    const movement =
-      Math.abs(deltaX) > Math.abs(deltaY) ? deltaX : deltaY;
-
-    if (Math.abs(movement) < 50) return;
-
-    triggerTurn(movement < 0 ? "forward" : "backward");
+  const handlePointerCancel = () => {
+    dragStart.current = null;
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -174,14 +136,14 @@ function Menu({ onItemClick }: MenuProps) {
   };
 
   const renderPage = (
-    page: (typeof menuPages)[number],
+    page: MenuPage,
     className: string,
     interactive = true
   ) => (
     <div className={`menu-page-art ${className}`} key={page.id}>
-      <img src={page.src} alt={page.title} draggable={false} />
+      <img src={page.src} alt={page.title} decoding="sync" draggable={false} />
 
-      {interactive && onItemClick && (
+      {interactive && page.id !== "cover" && onItemClick && (
         <div className="menu-hotspots">
           {page.hotspots.map((hotspot) => (
             <button
@@ -204,59 +166,96 @@ function Menu({ onItemClick }: MenuProps) {
     </div>
   );
 
-  // Desktop: front is the page being lifted, back is what it lands as.
-  // Mobile: one page swings out (forward) or back in (backward).
-  const flipperFront = isMobile
-    ? direction === "forward"
-      ? currentPages[0]
-      : targetPages[0]
-    : direction === "forward"
-      ? currentPages[1]
-      : currentPages[0];
+  const forward = direction === "forward";
+  let basePageSlots: { page: MenuPage | null; side: string }[];
+  let flipperFront: MenuPage | null = null;
+  let flipperBack: MenuPage | null = null;
 
-  const flipperBack = isMobile
-    ? flipperFront
-    : direction === "forward"
-      ? targetPages[0]
-      : targetPages[1];
+  if (isMobile) {
+    const current = pages[activePage];
+    const target = pages[pendingPage ?? activePage];
+
+    // Forward: the next page waits underneath.
+    // Backward: the current page stays while the previous one swings back.
+    basePageSlots = [
+      {
+        page: isTurning && forward ? target : current,
+        side: "menu-page-art--single",
+      },
+    ];
+
+    if (isTurning) {
+      flipperFront = forward ? current : target;
+      flipperBack = flipperFront;
+    }
+  } else {
+    const [currentLeft, currentRight] = spreads[currentSpread];
+    const [targetLeft, targetRight] = spreads[targetSpread];
+
+    basePageSlots = [
+      {
+        page: isTurning && !forward ? targetLeft : currentLeft,
+        side: "menu-page-art--left",
+      },
+      {
+        page: isTurning && forward ? targetRight : currentRight,
+        side: "menu-page-art--right",
+      },
+    ];
+
+    if (isTurning) {
+      flipperFront = forward ? currentRight : currentLeft;
+      flipperBack = forward ? targetLeft : targetRight;
+    }
+  }
+
+  // Slide the book so a lone page sits in the middle of the screen.
+  const [leftOfTarget, rightOfTarget] = spreads[targetSpread];
+  const positionClass = isMobile
+    ? ""
+    : !leftOfTarget
+      ? "menu-book--at-cover"
+      : !rightOfTarget
+        ? "menu-book--at-end"
+        : "";
 
   return (
     <main className="menu-page">
       <div
         className="menu-stage"
-        onWheel={handleWheel}
         onKeyDown={handleKeyDown}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
         tabIndex={0}
-        aria-label="Rosette Café menu. Scroll or swipe to turn pages."
+        aria-label="Rosette Café menu. Click the page edges or drag the pages to turn them."
       >
         <div className="menu-book-container">
           <div
             className={[
               "menu-book",
               isMobile ? "menu-book--mobile" : "menu-book--desktop",
-              // Where we are heading is a lone page: slide it to the centre.
-              !isMobile && targetPages.length === 1 ? "menu-book--closed" : "",
+              positionClass,
+              isTurning ? "is-turning" : "",
             ].join(" ")}
+            onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerCancel}
           >
-            {basePageSlots.map(({ page, side }) =>
+            {basePageSlots.map(({ page, side }, index) =>
               page ? (
                 renderPage(page, side, !isTurning)
               ) : (
                 <div
-                  key="blank"
+                  key={`blank-${index}`}
                   className={`menu-page-art menu-page-art--blank ${side}`}
                   aria-hidden="true"
                 />
               )
             )}
 
-            {!isMobile && (isTurning || currentPages.length === 2) && (
+            {!isMobile && (isTurning || (canGoBack && spreads[currentSpread][1])) && (
               <div className="menu-book-spine" />
             )}
 
-            {isTurning && flipperFront && flipperBack && (
+            {isTurning && flipperFront && (
               <div
                 className={[
                   "menu-page-flipper",
@@ -271,22 +270,44 @@ function Menu({ onItemClick }: MenuProps) {
                 }}
               >
                 <div className="menu-page-flipper-face menu-page-flipper-front">
-                  <img src={flipperFront.src} alt="" draggable={false} />
+                  <img src={flipperFront.src} alt="" decoding="sync" draggable={false} />
                 </div>
 
                 <div className="menu-page-flipper-face menu-page-flipper-back">
-                  <img src={flipperBack.src} alt="" draggable={false} />
+                  {flipperBack && (
+                    <img src={flipperBack.src} alt="" decoding="sync" draggable={false} />
+                  )}
                 </div>
               </div>
+            )}
+
+            {/* Edges stay mounted during a turn so keyboard focus isn't lost */}
+            {canGoBack && (
+              <button
+                type="button"
+                className="menu-edge menu-edge--left"
+                aria-label="Previous page"
+                onClick={() => triggerTurn("backward")}
+              />
+            )}
+            {canGoForward && (
+              <button
+                type="button"
+                className="menu-edge menu-edge--right"
+                aria-label="Next page"
+                onClick={() => triggerTurn("forward")}
+              />
             )}
           </div>
         </div>
 
         <div className="menu-controls">
           <span className="menu-page-counter">
-            {isMobile
-              ? `${spreadStart + 1} / ${menuPages.length}`
-              : `${Math.floor(spreadStart / 2) + 1} / ${Math.ceil(menuPages.length / 2)}`}
+            {activePage === 0
+              ? `Cover / ${pages.length}`
+              : isMobile
+                ? `${activePage + 1} / ${pages.length}`
+                : `${currentSpread} / ${spreads.length - 1}`}
           </span>
         </div>
       </div>
