@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './OurStory.css';
 
 function OurStory() {
@@ -33,8 +34,9 @@ function OurStory() {
           last a little longer.
         </p>
 
-        <a href="/our-story" className="story-link">
-          Discover Our Story</a>
+        <Link to="/our-story" className="story-link">
+          Discover Our Story
+        </Link>
 
         <div className="story-signature">
           <span>with warmth</span>

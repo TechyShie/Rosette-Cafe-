@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './MenuHighlights.css';
 
 function MenuHighlights() {
@@ -17,9 +18,9 @@ function MenuHighlights() {
           to make your day sweeter.
         </p>
 
-        <a href="/menu" className="btn btn-primary">
+        <Link to="/menu" className="btn btn-primary">
           Explore Full Menu
-        </a>
+        </Link>
       </div>
 
       <div className="menu-featured">

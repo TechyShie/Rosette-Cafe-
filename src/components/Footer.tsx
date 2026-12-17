@@ -1,7 +1,12 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import './Footer.css';
 
-function Footer() {
+type FooterProps = {
+  tone?: 'white' | 'cream';
+};
+
+function Footer({ tone = 'white' }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -13,7 +18,7 @@ function Footer() {
   };
 
   return (
-    <footer className="site-footer">
+    <footer className={`site-footer site-footer--${tone}`}>
       {/* Newsletter card: straddles the top edge of the footer */}
       <div className="footer-newsletter">
         <div className="newsletter-art" aria-hidden="true">
@@ -105,9 +110,9 @@ function Footer() {
       {/* Main footer */}
       <div className="footer-main" id="contact">
         <div className="footer-brand">
-          <a href="/" className="footer-logo">
+          <Link to="/" className="footer-logo">
             <img src="/logos/rosette-logo.svg" alt="Rosette Café" />
-          </a>
+          </Link>
           <p className="footer-tagline">A little slower, a little sweeter.</p>
           <p className="footer-blurb">
             A little corner for life's sweetest moments.
@@ -137,11 +142,11 @@ function Footer() {
         <nav className="footer-col" aria-label="Footer">
           <h3>Explore</h3>
           <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/menu">Our Menu</a></li>
-            <li><a href="/our-story">Our Story</a></li>
-            <li><a href="/#experience">The Experience</a></li>
-            <li><a href="/#kind-words">Kind Words</a></li>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/menu">Our Menu</Link></li>
+            <li><Link to="/our-story">Our Story</Link></li>
+            <li><Link to="/#experience">The Experience</Link></li>
+            <li><Link to="/#kind-words">Kind Words</Link></li>
           </ul>
         </nav>
 
@@ -170,7 +175,12 @@ function Footer() {
 
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} Rosette Café. Made with a little love in Nairobi. ♡</p>
-        <a href="#home">Back to top ↑</a>
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        >
+          Back to top ↑
+        </button>
       </div>
     </footer>
   );

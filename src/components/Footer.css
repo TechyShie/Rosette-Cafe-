@@ -1,15 +1,19 @@
 /* FOOTER: newsletter card straddling a dark coffee footer */
 .site-footer {
+  --footer-band: var(--white);
   position: relative;
   padding: 64px 9% 0;
-  /* white band matches the section above; the card sits across the colour change */
   background: linear-gradient(
     to bottom,
-    var(--white) 0,
-    var(--white) 140px,
+    var(--footer-band) 0,
+    var(--footer-band) 140px,
     var(--coffee) 140px
   );
   color: var(--cream);
+}
+
+.site-footer--cream {
+  --footer-band: var(--cream);
 }
 
 .sr-only {
@@ -266,13 +270,18 @@
   font-size: 0.74rem;
 }
 
-.footer-bottom a {
+.footer-bottom button {
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: rgba(245, 235, 221, 0.8);
+  font: inherit;
+  cursor: pointer;
   transition: color 0.3s ease;
 }
 
-.footer-bottom a:hover,
-.footer-bottom a:focus-visible {
+.footer-bottom button:hover,
+.footer-bottom button:focus-visible {
   color: var(--raffia);
 }
 
@@ -294,8 +303,8 @@
     padding: 60px 7% 0;
     background: linear-gradient(
       to bottom,
-      var(--white) 0,
-      var(--white) 120px,
+      var(--footer-band) 0,
+      var(--footer-band) 120px,
       var(--coffee) 120px
     );
   }
@@ -341,7 +350,7 @@
 @media (prefers-reduced-motion: reduce) {
   .footer-socials a,
   .footer-col a,
-  .footer-bottom a,
+  .footer-bottom button,
   .newsletter-form button {
     transition: none;
   }
