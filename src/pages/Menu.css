@@ -442,3 +442,8 @@
 .menu-book.is-turning .menu-edge {
   opacity: 0;
 }
+
+/* Keep item previews above the menu artwork */
+.menu-item-preview {
+  z-index: 20;
+}

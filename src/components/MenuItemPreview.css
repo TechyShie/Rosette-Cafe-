@@ -1,0 +1,106 @@
+
+.menu-item-preview {
+  position: absolute;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  width: 310px;
+  min-height: 132px;
+  overflow: hidden;
+  border: 1px solid rgba(115, 65, 31, 0.12);
+  border-radius: 9px;
+  background: var(--white);
+  box-shadow: 0 12px 32px rgba(69, 40, 21, 0.2);
+  pointer-events: none;
+  animation: preview-appear 180ms ease both;
+}
+
+.menu-item-preview__image {
+  min-height: 132px;
+  overflow: hidden;
+  background: var(--champagne);
+}
+
+.menu-item-preview__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-item-preview__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 13px 15px;
+}
+
+.menu-item-preview__category {
+  margin-bottom: 5px;
+  color: var(--barley);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+}
+
+.menu-item-preview__content h3 {
+  margin: 0;
+  color: var(--coffee);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.menu-item-preview__content p {
+  margin: 5px 0 9px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.menu-item-preview__price {
+  color: var(--peru);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+@keyframes preview-appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .menu-item-preview {
+    grid-template-columns: 92px 1fr;
+    width: min(280px, calc(100vw - 40px));
+    min-height: 112px;
+  }
+
+  .menu-item-preview__image {
+    min-height: 112px;
+  }
+
+  .menu-item-preview__content {
+    padding: 10px 12px;
+  }
+
+  .menu-item-preview__content h3 {
+    font-size: 1.05rem;
+  }
+
+  .menu-item-preview__content p {
+    font-size: 0.68rem;
+  }
+}
