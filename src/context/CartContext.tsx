@@ -22,7 +22,7 @@ type CartContextValue = {
   count: number;
   total: number;
   isOpen: boolean;
-  addItem: (item: CartItemInput) => void;
+  addItem: (item: CartItemInput, quantity?: number) => void;
   increment: (id: string) => void;
   decrement: (id: string) => void;
   removeItem: (id: string) => void;
@@ -75,17 +75,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [lines]);
 
-  const addItem = useCallback((item: CartItemInput) => {
-    setLines((previous) => {
-      const existing = previous.find((line) => line.id === item.id);
-      if (existing) {
-        return previous.map((line) =>
-          line.id === item.id ? { ...line, quantity: line.quantity + 1 } : line,
-        );
-      }
-      return [...previous, { ...item, quantity: 1 }];
-    });
-  }, []);
+  const addItem = useCallback(
+    (item: CartItemInput, quantity = 1) => {
+      const amount = Math.max(1, Math.floor(quantity));
+
+      setLines((previous) => {
+        const existing = previous.find((line) => line.id === item.id);
+
+        if (existing) {
+          return previous.map((line) =>
+            line.id === item.id
+              ? { ...line, quantity: line.quantity + amount }
+              : line,
+          );
+        }
+
+        return [...previous, { ...item, quantity: amount }];
+      });
+    },
+    [],
+  );
 
   const increment = useCallback((id: string) => {
     setLines((previous) =>

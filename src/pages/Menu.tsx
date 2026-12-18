@@ -1,10 +1,13 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./Menu.css";
+import "./MenuOrder.css";
 
 import { menuPages } from "../data/menuPages";
 import { menu } from "../data/menu";
 import MenuItemPreview from "../components/MenuItemPreview";
+import { useCart } from "../context/CartContext";
+import { formatPrice } from "../data/menu";
 
 type Direction = "forward" | "backward";
 
@@ -16,6 +19,10 @@ type PreviewPosition = {
   itemId: string;
   left: number;
   top: number;
+  width: number;
+  anchorY: number;
+  bookTop: number;
+  bookBottom: number;
 };
 
 const coverPage = {
@@ -40,11 +47,15 @@ function Menu({ onItemClick }: MenuProps) {
     useState<PreviewPosition | null>(null);
 
   const isTurning = pendingPage !== null;
+  const { count, total, openCart } = useCart();
 
   const dragStart = useRef<number | null>(null);
   const dragged = useRef(false);
   const bookRef = useRef<HTMLDivElement | null>(null);
+  const previewRef = useRef<HTMLElement | null>(null);
+
   const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const checkScreen = () => setIsMobile(window.innerWidth <= 700);
@@ -59,6 +70,10 @@ function Menu({ onItemClick }: MenuProps) {
     return () => {
       if (previewTimer.current) {
         clearTimeout(previewTimer.current);
+      }
+
+      if (hideTimer.current) {
+        clearTimeout(hideTimer.current);
       }
     };
   }, []);
@@ -95,31 +110,12 @@ function Menu({ onItemClick }: MenuProps) {
   // ITEM PREVIEW
   // ========================================
 
-  const cancelPreviewTimer = () => {
-    if (previewTimer.current) {
-      clearTimeout(previewTimer.current);
-      previewTimer.current = null;
-    }
-  };
-
-  const showPreview = (itemId: string, hotspot: HTMLButtonElement) => {
-    cancelPreviewTimer();
-
-    if (isTurning) return;
-
-    if (isMobile) {
-      displayPreview(itemId, hotspot);
-      return;
-    }
-
-    previewTimer.current = setTimeout(() => {
-      displayPreview(itemId, hotspot);
-      previewTimer.current = null;
-    }, 900);
-  };
-
-  const displayPreview = (itemId: string, hotspot: HTMLButtonElement) => {
+  const displayPreview = (
+    itemId: string,
+    hotspot: HTMLButtonElement
+  ) => {
     const book = bookRef.current;
+
     if (!book) return;
 
     const item = allMenuItems.find(
@@ -131,39 +127,123 @@ function Menu({ onItemClick }: MenuProps) {
     const bookRect = book.getBoundingClientRect();
     const hotspotRect = hotspot.getBoundingClientRect();
 
-    const cardWidth = isMobile ? 280 : 310;
-    const cardHeight = isMobile ? 140 : 150;
-    const gap = 18;
+    const gap = 14;
+    const screenPadding = 12;
 
-    const anchorX =
-      hotspotRect.left + hotspotRect.width / 2 - bookRect.left;
+    const availableWidth =
+      window.innerWidth - hotspotRect.right - gap - screenPadding;
+
+    const desiredWidth = isMobile ? 300 : 340;
+
+    const cardWidth = Math.min(
+      desiredWidth,
+      Math.max(160, availableWidth)
+    );
+
+    const left =
+      hotspotRect.right - bookRect.left + gap;
 
     const anchorY =
-      hotspotRect.top + hotspotRect.height / 2 - bookRect.top;
+      hotspotRect.top +
+      hotspotRect.height / 2 -
+      bookRect.top;
 
-    const placeRight = anchorX < bookRect.width / 2;
+    setActivePreview({
+      itemId,
+      left,
+      top: 8,
+      width: cardWidth,
+      anchorY,
+      bookTop: 8,
+      bookBottom: bookRect.height - 8,
+    });
+  };
 
-    const left = Math.max(
-      8,
-      Math.min(
-        placeRight ? anchorX + gap : anchorX - cardWidth - gap,
-        bookRect.width - cardWidth - 8
-      )
+  // Measure the actual preview height after it renders.
+  useLayoutEffect(() => {
+    if (!activePreview || !previewRef.current) return;
+
+    const cardHeight =
+      previewRef.current.getBoundingClientRect().height;
+
+    const minTop = activePreview.bookTop;
+
+    const maxTop = Math.max(
+      minTop,
+      activePreview.bookBottom - cardHeight
     );
 
     const top = Math.max(
-      8,
+      minTop,
       Math.min(
-        anchorY - cardHeight / 2,
-        bookRect.height - cardHeight - 8
+        activePreview.anchorY - cardHeight / 2,
+        maxTop
       )
     );
 
-    setActivePreview({ itemId, left, top });
+    setActivePreview((current) => {
+      if (
+        !current ||
+        current.itemId !== activePreview.itemId
+      ) {
+        return current;
+      }
+
+      if (Math.abs(current.top - top) < 1) {
+        return current;
+      }
+
+      return { ...current, top };
+    });
+  }, [activePreview]);
+
+  const cancelPreviewTimer = () => {
+    if (previewTimer.current) {
+      clearTimeout(previewTimer.current);
+      previewTimer.current = null;
+    }
+  };
+
+  const cancelHideTimer = () => {
+    if (hideTimer.current) {
+      clearTimeout(hideTimer.current);
+      hideTimer.current = null;
+    }
+  };
+
+  const scheduleHidePreview = () => {
+    cancelPreviewTimer();
+    cancelHideTimer();
+
+    hideTimer.current = setTimeout(() => {
+      setActivePreview(null);
+      hideTimer.current = null;
+    }, 200);
+  };
+
+  const showPreview = (
+    itemId: string,
+    hotspot: HTMLButtonElement
+  ) => {
+    cancelPreviewTimer();
+    cancelHideTimer();
+
+    if (isTurning) return;
+
+    if (isMobile) {
+      displayPreview(itemId, hotspot);
+      return;
+    }
+
+    previewTimer.current = setTimeout(() => {
+      displayPreview(itemId, hotspot);
+      previewTimer.current = null;
+    }, 700);
   };
 
   const hidePreview = () => {
     cancelPreviewTimer();
+    cancelHideTimer();
     setActivePreview(null);
   };
 
@@ -185,7 +265,8 @@ function Menu({ onItemClick }: MenuProps) {
     if (!isMobile) {
       const nextSpread = currentSpread + step;
 
-      nextPage = nextSpread === 0 ? 0 : nextSpread * 2 - 1;
+      nextPage =
+        nextSpread === 0 ? 0 : nextSpread * 2 - 1;
     }
 
     setDirection(nextDirection);
@@ -208,7 +289,17 @@ function Menu({ onItemClick }: MenuProps) {
   ) => {
     const target = event.target as HTMLElement;
 
-    if (target.closest(".menu-hotspot, .menu-edge")) return;
+    // Leave interactions with hotspots, page edges and preview cards alone.
+    if (
+      target.closest(
+        ".menu-hotspot, .menu-edge, .menu-item-preview"
+      )
+    ) {
+      return;
+    }
+
+    hidePreview();
+
     if (event.button !== 0) return;
 
     dragStart.current = event.clientX;
@@ -296,25 +387,50 @@ function Menu({ onItemClick }: MenuProps) {
                 }
               }}
               onMouseLeave={() => {
-                if (!isMobile) hidePreview();
+                if (!isMobile) {
+                  scheduleHidePreview();
+                }
               }}
               onFocus={(event) => {
-                showPreview(
-                  hotspot.itemId,
-                  event.currentTarget
-                );
+                if (!isMobile) {
+                  showPreview(
+                    hotspot.itemId,
+                    event.currentTarget
+                  );
+                }
               }}
-              onBlur={hidePreview}
+              onBlur={(event) => {
+                const card =
+                  bookRef.current?.querySelector(
+                    ".menu-item-preview"
+                  );
+
+                if (
+                  card?.matches(":hover") ||
+                  card?.contains(event.relatedTarget)
+                ) {
+                  return;
+                }
+
+                if (!isMobile) {
+                  scheduleHidePreview();
+                }
+              }}
               onClick={(event) => {
-                if (isMobile) {
-                  if (activePreview?.itemId === hotspot.itemId) {
-                    hidePreview();
-                  } else {
-                    showPreview(
-                      hotspot.itemId,
-                      event.currentTarget
-                    );
-                  }
+                if (
+                  isMobile &&
+                  activePreview?.itemId === hotspot.itemId
+                ) {
+                  hidePreview();
+                } else {
+                  // Clicking opens the preview immediately.
+                  cancelPreviewTimer();
+                  cancelHideTimer();
+
+                  displayPreview(
+                    hotspot.itemId,
+                    event.currentTarget
+                  );
                 }
 
                 onItemClick?.(hotspot.itemId);
@@ -479,11 +595,16 @@ function Menu({ onItemClick }: MenuProps) {
 
               return item ? (
                 <MenuItemPreview
+                  key={item.id}
                   item={item}
+                  previewRef={previewRef}
                   style={{
                     left: activePreview.left,
                     top: activePreview.top,
+                    width: activePreview.width,
                   }}
+                  onMouseEnter={cancelHideTimer}
+                  onMouseLeave={scheduleHidePreview}
                 />
               ) : null;
             })()}
@@ -517,6 +638,16 @@ function Menu({ onItemClick }: MenuProps) {
                 ? `${activePage + 1} / ${pages.length}`
                 : `${currentSpread} / ${spreads.length - 1}`}
           </span>
+
+          {count > 0 && (
+            <button
+              type="button"
+              className="menu-order-btn"
+              onClick={openCart}
+            >
+              View order ({count}) · {formatPrice(total)}
+            </button>
+          )}
         </div>
       </div>
     </main>

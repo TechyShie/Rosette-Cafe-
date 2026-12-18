@@ -1,0 +1,133 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap");
+
+.cart-done--receipt {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* ===== The paper ===== */
+.receipt {
+  width: 100%;
+  max-width: 300px;
+  flex-shrink: 0;
+  padding: 28px 20px;
+  background: #fffdf9;
+  color: #2b1d12;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: left;
+  /* torn top and bottom edges */
+  -webkit-mask: radial-gradient(circle at 6px 0, transparent 4px, #000 4.5px) top / 12px 51% repeat-x,
+    radial-gradient(circle at 6px 100%, transparent 4px, #000 4.5px) bottom / 12px 51% repeat-x;
+  mask: radial-gradient(circle at 6px 0, transparent 4px, #000 4.5px) top / 12px 51% repeat-x,
+    radial-gradient(circle at 6px 100%, transparent 4px, #000 4.5px) bottom / 12px 51% repeat-x;
+}
+
+.receipt p,
+.receipt ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.receipt-brand,
+.receipt-thanks {
+  text-align: center;
+}
+
+.receipt .receipt-logo {
+  font-family: "Caveat", cursive;
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.receipt-meta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 8px;
+  margin-top: 20px;
+}
+
+.receipt-meta span:nth-child(even) {
+  text-align: right;
+}
+
+.receipt .receipt-rule {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed currentColor;
+}
+
+.receipt-items li,
+.receipt .receipt-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.receipt .receipt-total {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed currentColor;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.receipt .receipt-note {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.receipt-icons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 20px 0 28px;
+  font-size: 1.4rem;
+}
+
+.receipt address {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  font-style: normal;
+}
+
+.receipt .receipt-demo {
+  margin-top: 12px;
+  font-size: 0.68rem;
+}
+
+/* ===== Printing: only the receipt ===== */
+.receipt-print {
+  display: none;
+}
+
+@media print {
+  body {
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  body > *:not(.receipt-print) {
+    display: none !important;
+  }
+
+  .receipt-print {
+    display: flex;
+    justify-content: center;
+  }
+
+  .receipt {
+    -webkit-mask: none;
+    mask: none;
+  }
+}
