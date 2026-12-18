@@ -1,35 +1,56 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:wght@400;700&display=swap");
+
+/* ========================================
+   ROSETTE CAFÉ — ORDER RECEIPT
+======================================== */
 
 .cart-done--receipt {
   flex: 1;
   min-height: 0;
   width: 100%;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--barley) transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
-  padding: 16px;
+  gap: 16px;
+  padding: 18px 16px 24px;
 }
 
-/* ===== The paper ===== */
+/* ===== Receipt paper ===== */
+
+.receipt-print {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 .receipt {
   width: 100%;
-  max-width: 300px;
+  max-width: 320px;
   flex-shrink: 0;
-  padding: 28px 20px;
+  padding: 30px 22px;
   background: #fffdf9;
-  color: #2b1d12;
+  color: #38271d;
   font-family: "Courier Prime", "Courier New", monospace;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   line-height: 1.5;
   text-align: left;
-  /* torn top and bottom edges */
-  -webkit-mask: radial-gradient(circle at 6px 0, transparent 4px, #000 4.5px) top / 12px 51% repeat-x,
-    radial-gradient(circle at 6px 100%, transparent 4px, #000 4.5px) bottom / 12px 51% repeat-x;
-  mask: radial-gradient(circle at 6px 0, transparent 4px, #000 4.5px) top / 12px 51% repeat-x,
-    radial-gradient(circle at 6px 100%, transparent 4px, #000 4.5px) bottom / 12px 51% repeat-x;
+  box-shadow: 0 5px 18px rgba(69, 40, 21, 0.12);
+
+  -webkit-mask:
+    radial-gradient(circle at 6px 0, transparent 4px, #000 4.5px)
+      top / 12px 51% repeat-x,
+    radial-gradient(circle at 6px 100%, transparent 4px, #000 4.5px)
+      bottom / 12px 51% repeat-x;
+  mask:
+    radial-gradient(circle at 6px 0, transparent 4px, #000 4.5px)
+      top / 12px 51% repeat-x,
+    radial-gradient(circle at 6px 100%, transparent 4px, #000 4.5px)
+      bottom / 12px 51% repeat-x;
 }
 
 .receipt p,
@@ -39,6 +60,8 @@
   list-style: none;
 }
 
+/* ===== Branding ===== */
+
 .receipt-brand,
 .receipt-thanks {
   text-align: center;
@@ -47,87 +70,211 @@
 .receipt .receipt-logo {
   font-family: "Caveat", cursive;
   font-size: 2.8rem;
+  font-weight: 700;
   line-height: 1;
 }
 
+.receipt-cafe {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.receipt .receipt-tagline {
+  margin-top: 5px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* ===== Order information ===== */
+
 .receipt-meta {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0 8px;
-  margin-top: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5px 10px;
+  margin-top: 22px;
+  padding: 12px 0;
+  border-top: 1px dashed currentColor;
+  border-bottom: 1px dashed currentColor;
 }
 
 .receipt-meta span:nth-child(even) {
   text-align: right;
+  overflow-wrap: anywhere;
 }
 
-.receipt .receipt-rule {
-  margin-top: 10px;
-  padding-top: 10px;
+/* ===== Ordered items ===== */
+
+.receipt-section {
+  margin-top: 14px;
+}
+
+.receipt-section-title {
+  margin-bottom: 9px !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.receipt-items {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.receipt-items li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+}
+
+.receipt-item-name {
+  overflow-wrap: anywhere;
+}
+
+.receipt-item-price {
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* ===== Total ===== */
+
+.receipt-totals {
+  margin-top: 16px;
+  padding: 12px 0;
   border-top: 1px dashed currentColor;
+  border-bottom: 1px dashed currentColor;
 }
 
-.receipt-items li,
 .receipt .receipt-total {
   display: flex;
   justify-content: space-between;
   gap: 12px;
+  font-size: 0.9rem;
 }
 
-.receipt .receipt-total {
-  padding-bottom: 10px;
-  border-bottom: 1px dashed currentColor;
-  font-size: 0.95rem;
+/* ===== Special note ===== */
+
+.receipt .receipt-note {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.receipt-note span {
   font-weight: 700;
 }
 
-.receipt .receipt-note {
-  margin-top: 8px;
-  overflow-wrap: anywhere;
+.receipt-note p {
+  margin-top: 4px;
 }
+
+/* ===== Decorative details ===== */
 
 .receipt-icons {
   display: flex;
   justify-content: center;
   gap: 14px;
-  margin: 20px 0 28px;
-  font-size: 1.4rem;
+  margin: 24px 0 30px;
+  color: #73411f;
+  font-size: 1.25rem;
 }
 
-.receipt address {
-  display: flex;
-  flex-direction: column;
-  margin-top: 16px;
-  font-style: normal;
+.receipt-thanks {
+  padding-top: 4px;
+}
+
+.receipt-thanks > p:nth-child(2) {
+  margin-top: 5px;
+}
+
+.receipt .receipt-footer-brand {
+  margin-top: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .receipt .receipt-demo {
-  margin-top: 12px;
-  font-size: 0.68rem;
+  margin-top: 14px;
+  font-size: 0.65rem;
+  text-align: center;
+  opacity: 0.7;
 }
 
-/* ===== Printing: only the receipt ===== */
-.receipt-print {
-  display: none;
+/* ===== Print button ===== */
+
+.receipt-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
+
+.receipt-print-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid rgba(115, 65, 31, 0.3);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--coffee, #452815);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.receipt-print-button:hover {
+  background: var(--coffee, #452815);
+  border-color: var(--coffee, #452815);
+  color: white;
+}
+
+/* ========================================
+   PRINT — RECEIPT ONLY
+======================================== */
 
 @media print {
-  body {
-    overflow: visible !important;
-    background: #fff !important;
+  @page {
+    margin: 12mm;
   }
 
-  body > *:not(.receipt-print) {
-    display: none !important;
+  body * {
+    visibility: hidden !important;
+  }
+
+  .receipt-print,
+  .receipt-print * {
+    visibility: visible !important;
   }
 
   .receipt-print {
-    display: flex;
-    justify-content: center;
+    position: fixed !important;
+    inset: 0 auto auto 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    background: white !important;
   }
 
   .receipt {
+    width: 80mm;
+    max-width: 80mm;
+    box-shadow: none;
     -webkit-mask: none;
     mask: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .receipt-actions {
+    display: none !important;
   }
 }

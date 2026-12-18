@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  LuCheck,
   LuMinus,
   LuPlus,
   LuShoppingBag,
@@ -10,17 +9,11 @@ import {
 } from 'react-icons/lu';
 import { useCart } from '../context/CartContext';
 import { formatPrice } from '../data/menu';
+import OrderReceipt, { type PlacedOrder } from './OrderReceipt';
 import './CartDrawer.css';
 
 type View = 'cart' | 'checkout' | 'done';
 type OrderType = 'pickup' | 'dine-in';
-type PlacedOrder = {
-  reference: string;
-  name: string;
-  type: OrderType;
-  total: number;
-  count: number;
-};
 
 function CartDrawer() {
   const {
@@ -74,6 +67,7 @@ function CartDrawer() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
     const trimmedName = name.trim();
     const digits = phone.replace(/\D/g, '');
 
@@ -81,16 +75,34 @@ function CartDrawer() {
       setError('Please tell us your name.');
       return;
     }
+
     if (digits.length < 9) {
       setError('Please enter a valid phone number.');
       return;
     }
 
-    // TODO: Send this order to a backend and start an M-Pesa STK push.
-    // This frontend-only checkout does not submit customer details or payments.
+    if (lines.length === 0) {
+      setError('Your order is empty.');
+      setView('cart');
+      return;
+    }
+
     const reference = `RC-${Math.floor(1000 + Math.random() * 9000)}`;
-    setPlaced({ reference, name: trimmedName, type: orderType, total, count });
+
+    const orderSnapshot: PlacedOrder = {
+      reference,
+      placedAt: new Date(),
+      name: trimmedName,
+      type: orderType,
+      payment: 'Not collected · Demo',
+      note: note.trim(),
+      lines: lines.map((line) => ({ ...line })),
+      total,
+    };
+
+    setPlaced(orderSnapshot);
     clear();
+
     setName('');
     setPhone('');
     setNote('');
@@ -301,24 +313,7 @@ function CartDrawer() {
         )}
 
         {currentView === 'done' && placed && (
-          <div className="cart-done">
-            <span className="cart-done-icon">
-              <LuCheck aria-hidden="true" />
-            </span>
-            <h3>Thank you, {placed.name}!</h3>
-            <p>
-              Simulated order <strong>{placed.reference}</strong> · {placed.count}{' '}
-              {placed.count === 1 ? 'item' : 'items'} · {formatPrice(placed.total)} ·{' '}
-              {placed.type === 'pickup' ? 'Pick up' : 'Dine in'}.
-            </p>
-            <p className="cart-demo-notice">
-              This is a demo only. Nothing was sent to Rosette Café and no payment
-              was taken.
-            </p>
-            <button type="button" className="btn btn-primary" onClick={handleClose}>
-              Back to the menu
-            </button>
-          </div>
+          <OrderReceipt order={placed} />
         )}
       </aside>
     </div>
