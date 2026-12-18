@@ -128,25 +128,35 @@ function Menu({ onItemClick }: MenuProps) {
     const hotspotRect = hotspot.getBoundingClientRect();
 
     const gap = 14;
-    const screenPadding = 12;
-
-    const availableWidth =
-      window.innerWidth - hotspotRect.right - gap - screenPadding;
-
-    const desiredWidth = isMobile ? 300 : 340;
-
-    const cardWidth = Math.min(
-      desiredWidth,
-      Math.max(160, availableWidth)
-    );
-
-    const left =
-      hotspotRect.right - bookRect.left + gap;
 
     const anchorY =
       hotspotRect.top +
       hotspotRect.height / 2 -
       bookRect.top;
+
+    let cardWidth: number;
+    let left: number;
+
+    if (isMobile) {
+      cardWidth = Math.min(340, bookRect.width - 20);
+      left = (bookRect.width - cardWidth) / 2;
+    } else {
+      const screenPadding = 12;
+
+      const availableWidth =
+        window.innerWidth -
+        hotspotRect.right -
+        gap -
+        screenPadding;
+
+      cardWidth = Math.min(
+        340,
+        Math.max(160, availableWidth)
+      );
+
+      left =
+        hotspotRect.right - bookRect.left + gap;
+    }
 
     setActivePreview({
       itemId,
