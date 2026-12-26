@@ -21,11 +21,25 @@ function Navbar({ variant = 'solid' }: NavbarProps) {
 
       <div className="site-nav-right">
         <nav id="site-navigation" className="site-nav-links" aria-label="Main">
-          <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
-          <NavLink to="/menu" onClick={closeMenu}>Menu</NavLink>
-          <NavLink to="/our-story" onClick={closeMenu}>Our Story</NavLink>
-          <Link to="/#experience" onClick={closeMenu}>The Experience</Link>
-          <Link to="/#contact" onClick={closeMenu}>Contact</Link>
+          <NavLink to="/" end onClick={closeMenu}>
+            Home
+          </NavLink>
+
+          <Link to="/#menu-highlights" onClick={closeMenu}>
+            Menu
+          </Link>
+
+          <Link to="/#our-story-preview" onClick={closeMenu}>
+            Our Story
+          </Link>
+
+          <Link to="/#experience" onClick={closeMenu}>
+            The Experience
+          </Link>
+
+          <Link to="/#contact" onClick={closeMenu}>
+            Contact
+          </Link>
         </nav>
 
         <div className="site-nav-actions">

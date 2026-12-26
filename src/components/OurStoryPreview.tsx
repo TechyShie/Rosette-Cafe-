@@ -3,7 +3,7 @@ import './OurStoryPreview.css';
 
 function OurStoryPreview(){
   return(
-    <section className="story-preview" id="story">
+    <section className="story-preview" id="our-story-preview">
       <div className="story-image">
         <img
           src="/images/menu/our-story.jpg"

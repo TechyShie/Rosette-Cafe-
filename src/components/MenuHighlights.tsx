@@ -3,7 +3,7 @@ import './MenuHighlights.css';
 
 function MenuHighlights() {
   return (
-    <section className="menu-highlights" id="menu">
+    <section className="menu-highlights" id="menu-highlights">
       <div className="menu-intro">
         <p className="eyebrow">A TASTE OF ROSETTE</p>
 
