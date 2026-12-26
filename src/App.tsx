@@ -26,16 +26,21 @@ function App() {
       <CartProvider>
         <ScrollManager />
         <CartDrawer />
+
         <Routes>
           <Route path="/" element={<Home />} />
 
+          {/* Pages with the shared Navbar */}
           <Route element={<PageLayout />}>
             <Route path="/menu" element={<Menu />} />
-            <Route path="/our-story" element={<OurStory />} />
           </Route>
+
+          {/* Standalone page — no shared Navbar */}
+          <Route path="/our-story" element={<OurStory />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+
       </CartProvider>
     </BrowserRouter>
   );
