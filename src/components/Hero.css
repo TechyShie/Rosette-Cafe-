@@ -123,4 +123,7 @@
   }
 }
 
-
+.hero-actions button {
+  font: inherit;
+  cursor: pointer;
+}

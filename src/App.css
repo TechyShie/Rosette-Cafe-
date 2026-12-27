@@ -18,7 +18,7 @@
 }
 
 .btn-primary {
-  borde:      ;r: 1px solid var(--coffee);
+  border: 1px solid var(--coffee);
   background: var(--coffee);
   color: var(--white);
 }

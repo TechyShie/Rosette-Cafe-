@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
+import { useReservation } from '../context/ReservationContext';
 import Navbar from './Navbar';
 import './Hero.css';
 
 function Hero() {
+  const { openReservation } = useReservation();
+
   return (
     <section className="hero" id="home">
       <Navbar variant="overlay" />
@@ -22,12 +25,12 @@ function Hero() {
         </p>
 
         <div className="hero-actions">
-          <Link to="/#menu" className="btn btn-primary">
+          <Link to="/menu" className="btn btn-primary">
             Explore Menu
           </Link>
-          <Link to="/#contact" className="btn btn-secondary">
+          <button type="button" className="btn btn-secondary" onClick={openReservation}>
             Find Your Table
-          </Link>
+          </button>
         </div>
       </div>
     </section>

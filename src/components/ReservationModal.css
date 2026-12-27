@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+IN:wght@100..400&display=swap');
+
+.reservation-overlay {
+  --r-cream: #fffaf3;
+  --r-latte: #f4e9da;
+  --r-caramel: #a66a35;
+  --r-mocha: #5a3420;
+  --r-espresso: #3b2114;
+
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center;
+  padding: 16px;
+  background: rgba(25, 16, 10, .62);
+  backdrop-filter: blur(5px);
+}
+.reservation-overlay *, .reservation-overlay *::before, .reservation-overlay *::after { box-sizing: border-box; }
+
+.reservation-modal {
+  width: 100%; max-width: 400px; max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--r-cream);
+  color: var(--r-espresso);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+  font-family: var(--font-body, "DM Sans", system-ui, sans-serif);
+  animation: reservation-enter .3s ease;
+}
+@keyframes reservation-enter { from { opacity: 0; transform: translateY(15px); } }
+
+/* ---------- Header: espresso band with a coffee ring ---------- */
+.reservation-header {
+  position: relative; overflow: hidden;
+  padding: 26px 24px 18px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0, var(--r-mocha), var(--r-espresso) 75%);
+  color: var(--r-cream);
+}
+.reservation-header::before {
+  content: ""; position: absolute; left: -34px; top: -38px;
+  width: 110px; height: 110px; border-radius: 50%;
+  border: 6px solid rgba(220, 174, 124, .22);
+}
+.reservation-header h2 {
+  margin: 0; color: inherit;
+  font: italic 500 2rem/1.1 var(--font-heading, "Cormorant Garamond", Georgia, serif);
+}
+.reservation-overlay button { font-family: inherit; cursor: pointer; }
+.reservation-overlay button:disabled { cursor: not-allowed; }
+.reservation-overlay :is(button, input):focus-visible { outline: 2px solid var(--r-caramel); outline-offset: 2px; }
+.reservation-close {
+  position: absolute; top: 10px; right: 14px;
+  border: 0; background: none; color: var(--r-cream); font-size: 1.6rem; line-height: 1;
+}
+.reservation-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.reservation-dots span { width: 6px; height: 6px; border-radius: 9px; background: rgba(255, 250, 243, .25); transition: .25s; }
+.reservation-dots span.on { width: 18px; background: #dcae7c; }
+
+/* ---------- Body ---------- */
+.reservation-body { display: grid; gap: 16px; margin: 0; padding: 22px 24px 24px; }
+.reservation-body p { margin: 0; }
+.reservation-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+.reservation-field {
+  display: grid; gap: 6px; min-width: 0;
+  color: var(--r-caramel); font-size: .68rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.reservation-field input, .reservation-stepper {
+  width: 100%; min-width: 0; height: 44px;
+  border: 1px solid rgba(90, 52, 32, .2); border-radius: 12px;
+  background: #fff; color: var(--r-espresso);
+  font: 400 .9rem var(--font-body, "DM Sans", system-ui, sans-serif);
+}
+.reservation-field input { padding: 0 12px; }
+.reservation-stepper { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+.reservation-stepper button {
+  width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--r-latte); color: var(--r-espresso); font-size: 1.1rem;
+}
+.reservation-stepper button:disabled { opacity: .35; }
+
+.reservation-times { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.reservation-times button {
+  width: calc(25% - 6px); height: 38px; padding: 0;
+  border: 1px solid rgba(90, 52, 32, .2); border-radius: 999px;
+  background: #fff; color: var(--r-espresso); font-size: .75rem;
+}
+.reservation-times button:hover:not(:disabled) { border-color: var(--r-caramel); }
+.reservation-times button.selected { background: var(--r-espresso); border-color: var(--r-espresso); color: var(--r-cream); }
+.reservation-times button:disabled { opacity: .35; text-decoration: line-through; }
+
+.reservation-submit {
+  min-height: 46px; border: 0; border-radius: 999px;
+  background: var(--r-espresso); color: var(--r-cream);
+  font-size: .85rem; font-weight: 600;
+}
+.reservation-submit:hover:not(:disabled) { background: var(--r-mocha); }
+.reservation-submit:disabled { opacity: .45; }
+.reservation-back { border: 0; background: none; color: var(--r-mocha); font-size: .8rem; }
+
+.reservation-summary {
+  padding: 10px 12px; border: 1px dashed var(--r-caramel); border-radius: 12px;
+  background: var(--r-latte); text-align: center; font-size: .85rem;
+}
+.reservation-done { text-align: center; }
+.reservation-flower { color: var(--r-caramel); font-size: 2rem; line-height: 1; }
+.reservation-thanks { font: 300 1.15rem/1.9 "Playwrite IN", cursive; overflow-wrap: anywhere; }
+.reservation-note { color: #806f62; font-size: .75rem; }
