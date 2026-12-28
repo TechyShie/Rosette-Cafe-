@@ -1,32 +1,64 @@
-# React + TypeScript + Vite
+# Rosette Café
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A website for a fictional café, built as a portfolio project.
 
-Currently, two official plugins are available:
+> **Demo only.** No real orders, payments or table bookings are made. Please don't enter real card or personal details.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Intro screen:** a coffee-pouring video that settles into the homepage hero. It plays once per browser tab and can be skipped.
+- **Homepage:** hero, menu highlights, Our Story preview, experience gallery, testimonials and location map.
+- **Menu:** a page-flip menu book with item previews.
+- **Cart and checkout:** add items, check out (payment is a placeholder) and get a receipt with the total.
+- **Table booking:** a short popup for date, time, guests and contact details.
+- **Our Story:** the café's story, values and a founder's letter.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the Oxlint configuration
+React, TypeScript, Vite, React Router and plain CSS.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Run it locally
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+You need Node.js and npm.
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open the address shown in the terminal. To create a production build:
+
+```bash
+npm run build
+```
+
+## Project structure
+
+```
+public/            images, logo, icons and the intro video
+src/
+  components/      reusable sections, each with its own CSS
+  context/         cart and reservation state
+  data/            menu content
+  pages/           Home, Menu and Our Story
+  App.tsx          routes and shared popups
+```
+
+## Replaying the intro
+
+Run this in the browser console, then refresh the homepage:
+
+```js
+sessionStorage.removeItem('rosette-intro-seen')
+```
+
+If you change the hero image or the intro video, update the `END_FRAME` numbers in `LoadingScreen.tsx` so the two still line up.
+
+## Security notes
+
+This is a front-end demo with no server. Before using it for a real business:
+
+- Check prices, orders and booking availability on a server.
+- Take payments through a payment provider, and keep its secret keys on the server.
+- Protect forms against spam.
+- Tell visitors how their personal details are used, and follow local data protection law.
