@@ -7,7 +7,7 @@ import writingImage from './story/writing.webp';
 function OurStory() {
   return(
     <div className="our-story-page">
-      {/* OUR STORY HERO */}
+
       <section className="our-story-hero">
         <Link to="/" className="story-back-link">
           <span aria-hidden="true">←</span>
@@ -17,7 +17,6 @@ function OurStory() {
         <h1>Our Story</h1>
       </section>
 
-      {/* THE BEGINNING */}
       <section className="story-section story-beginning">
         <div className="story-section-heading">
           <p className="story-eyebrow">WHERE IT ALL BEGAN</p>
@@ -42,8 +41,8 @@ function OurStory() {
           </p>
 
           <p>Rosette Café was imagined as more than just a
-            place to stop for coffee. It was a wish to create 
-            somewhere people could slow down, feel at home, 
+            place to stop for coffee. It was a wish to create
+            somewhere people could slow down, feel at home,
             and find a little happiness in the ordinary.
           </p>
 
@@ -56,9 +55,9 @@ function OurStory() {
 
           <p>
             The name <em>Rosette</em> carries a little meaning
-            of its own. Inspired by the delicate beauty of a 
+            of its own. Inspired by the delicate beauty of a
             small bloom and the thoughtful details that make
-            something special, it reflects what we hope this 
+            something special, it reflects what we hope this
             place will always represent: beauty in simplicity,
             warmth in the everyday, and lovely moments that
             grow from the little things.
@@ -68,7 +67,7 @@ function OurStory() {
             And so, little by little, that dream became
             Rosette Café.
           </p>
-         
+
           <p>
             A little corner built around good coffee, warm
             company, and the belief that there's always room
@@ -77,7 +76,6 @@ function OurStory() {
 
         </div>
       </section>
-
 
       <section className="story-section story-little-things">
         <div className="story-section-heading">
@@ -140,7 +138,6 @@ function OurStory() {
         </div>
       </section>
 
-
       <section className="story-section story-founder">
         <div className="story-section-heading">
           <p className="story-eyebrow">
@@ -162,7 +159,7 @@ function OurStory() {
             <p>
               I have always loved the little things about places
               like this. The familiar smell of coffee in the
-              morning, the comfort of a warm pastry, the quiet 
+              morning, the comfort of a warm pastry, the quiet
               happiness of finding a corner where you can
               simply be
             </p>
@@ -170,7 +167,7 @@ function OurStory() {
             <p>
               When I first imagined Rosette, I hoped it could
               become that kind of place. Somewhere you wouldn't
-              need a special reason to visit. Somewhere you 
+              need a special reason to visit. Somewhere you
               could bring a friend, spend a little time with
               yourself, or simply stop by because you felt
               like a good cup of coffee.
@@ -179,7 +176,7 @@ function OurStory() {
             <p>
               I know it's the little moments that often stay
               with us. A conversation that went on longer than
-              expected, a fovourite treat discovered by chance, 
+              expected, a favourite treat discovered by chance,
               or a familiar welcome on an ordinary day.
             </p>
 

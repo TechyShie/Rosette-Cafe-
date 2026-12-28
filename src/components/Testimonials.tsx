@@ -57,7 +57,6 @@ function Testimonials() {
   });
   const [isDragging, setIsDragging] = useState(false);
 
-  // Touch screens and trackpads scroll natively.
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse') return;
 

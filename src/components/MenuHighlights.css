@@ -1,4 +1,4 @@
-/* MENU HIGHLIGHTS */
+
 .menu-highlights {
   display: grid;
   grid-template-columns: 0.85fr 1.5fr;
@@ -8,7 +8,6 @@
   background: var(--white);
 }
 
-/* MENU INTRO */
 .menu-intro {
   max-width: 360px;
 }
@@ -41,7 +40,6 @@
   margin-bottom: 24px;
 }
 
-/* COMPACT MENU CARDS */
 .menu-featured {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -111,7 +109,6 @@
   margin-top: 2px;
 }
 
-/* TABLET */
 @media (max-width: 1000px) {
   .menu-highlights {
     grid-template-columns: 1fr;
@@ -128,7 +125,6 @@
   }
 }
 
-/* MOBILE */
 @media (max-width: 600px) {
   .menu-highlights {
     padding: 55px 7%;
@@ -157,7 +153,6 @@
   }
 }
 
-/* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   .menu-card,
   .menu-image img {
@@ -169,6 +164,3 @@
     transform: none;
   }
 }
-
-
-

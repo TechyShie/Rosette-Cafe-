@@ -1,0 +1,70 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  background: #140a05;
+  transition: opacity 700ms ease 400ms;
+}
+
+.loading-screen.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-photo,
+.loading-video {
+  position: absolute;
+  max-width: none;
+  object-fit: fill;
+}
+
+.loading-photo {
+  opacity: 0;
+}
+
+.loading-caption {
+  position: absolute;
+  right: 0;
+  bottom: 9%;
+  left: 0;
+  margin: 0;
+  color: #fffaf3;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  text-align: center;
+  text-shadow: 0 2px 12px #000;
+}
+
+.loading-skip {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 0.55rem 1.3rem;
+  border: 1px solid #c9985f;
+  border-radius: 999px;
+  background: #fffaf3;
+  color: #3b2114;
+  font: inherit;
+  cursor: pointer;
+}
+
+.loading-video {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.loading-screen.playing .loading-video {
+  opacity: 1;
+}
+
+.loading-screen.leaving .loading-video {
+  opacity: 0;
+}
+
+.loading-screen.leaving .loading-caption,
+.loading-screen.leaving .loading-skip {
+  opacity: 0;
+  transition: opacity 250ms ease;
+}

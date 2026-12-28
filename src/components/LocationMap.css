@@ -15,7 +15,6 @@
   font-family: var(--font-body);
 }
 
-/* Custom Rosette marker */
 .rosette-marker-wrapper {
   background: transparent;
   border: none;
@@ -39,7 +38,6 @@
   transform: rotate(45deg);
 }
 
-/* Popup card */
 .leaflet-popup-content-wrapper {
   border-radius: 8px;
   box-shadow: 0 5px 25px rgba(69, 40, 21, 0.14);

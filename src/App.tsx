@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import CartDrawer from './components/CartDrawer';
+import LoadingScreen from './components/LoadingScreen';
 import Navbar from './components/Navbar';
 import ReservationModal from './components/ReservationModal';
 import ScrollManager from './components/ScrollManager';
@@ -25,6 +26,7 @@ function PageLayout() {
 function App() {
   return (
     <BrowserRouter>
+      <LoadingScreen />
       <CartProvider>
         <ReservationProvider>
           <ScrollManager />

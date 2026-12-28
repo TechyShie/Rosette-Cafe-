@@ -2,7 +2,6 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useReservation } from '../context/ReservationContext';
 import './ReservationModal.css';
 
-// "minutes" is the time counted from midnight, so we can compare it with "now"
 const timeSlots = [
   { time: '9:00 AM', minutes: 540, available: true },
   { time: '10:30 AM', minutes: 630, available: true },
@@ -13,7 +12,6 @@ const timeSlots = [
   { time: '6:00 PM', minutes: 1080, available: false },
 ];
 
-// turns a Date into "2026-12-27", the format a date input uses
 function toInputDate(value: Date) {
   const year = value.getFullYear();
   const month = String(value.getMonth() + 1).padStart(2, '0');
@@ -29,7 +27,6 @@ function isBookable(slot: (typeof timeSlots)[number], date: string) {
   return slot.available && !alreadyPassed;
 }
 
-// today, or tomorrow if there is nothing left to book today
 function getFirstDate() {
   const day = new Date();
   if (!timeSlots.some((slot) => isBookable(slot, toInputDate(day)))) {
@@ -46,7 +43,6 @@ function BookingCard({ onClose }: { onClose: () => void }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
 
-  // the chosen time only counts if it can still be booked on the chosen date
   const chosen = timeSlots.find(
     (slot) => slot.time === time && isBookable(slot, date)
   );
@@ -228,7 +224,6 @@ function ReservationModal() {
 
   if (!isReservationOpen) return null;
 
-  // BookingCard is removed when closed, so it starts fresh every time
   return (
     <div className="reservation-overlay" onClick={closeReservation}>
       <BookingCard onClose={closeReservation} />

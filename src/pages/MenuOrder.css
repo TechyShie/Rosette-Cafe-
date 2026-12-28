@@ -1,4 +1,4 @@
-/* Keep the preview card above the page edges */
+
 .menu-book .menu-item-preview {
   z-index: 10;
 }

@@ -2,7 +2,7 @@
 import type { CSSProperties, Ref } from "react";
 import type { MenuItem } from "../data/menu";
 import { formatPrice } from "../data/menu";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../context/useCart";
 import { LuMinus, LuPlus } from "react-icons/lu";
 import "./MenuItemPreview.css";
 
@@ -23,7 +23,6 @@ function MenuItemPreview({
 }: MenuItemPreviewProps) {
   const { lines, addItem, decrement } = useCart();
 
-  // The quantity displayed here is the actual cart quantity.
   const quantity =
     lines.find((line) => line.id === item.id)?.quantity ?? 0;
 

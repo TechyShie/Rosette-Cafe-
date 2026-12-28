@@ -12,49 +12,43 @@ function Footer({ tone = 'white' }: FooterProps) {
 
   const handleSubscribe = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: send `email` to your backend / mailing list (Mailchimp, Brevo, etc.)
+
     setSubscribed(true);
     setEmail('');
   };
 
   return (
     <footer className={`site-footer site-footer--${tone}`}>
-      {/* Newsletter card: straddles the top edge of the footer */}
+
       <div className="footer-newsletter">
         <div className="newsletter-art" aria-hidden="true">
           <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
-            {/* sparkles */}
+
             <g fill="#fffaf2">
               <path transform="translate(42 70)" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z" />
               <path transform="translate(208 96) scale(0.7)" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z" />
               <path transform="translate(196 40) scale(0.5)" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z" />
             </g>
 
-            {/* steam */}
             <g fill="none" stroke="#452815" strokeOpacity="0.35" strokeWidth="4" strokeLinecap="round">
               <path d="M98 70 C88 56 108 48 98 30" />
               <path d="M122 66 C112 50 132 40 122 18" />
               <path d="M146 70 C136 56 156 48 146 30" />
             </g>
 
-            {/* saucer + shadow */}
             <ellipse cx="122" cy="196" rx="92" ry="12" fill="#452815" opacity="0.16" />
             <ellipse cx="122" cy="186" rx="88" ry="14" fill="#f6ecdc" />
             <ellipse cx="122" cy="183" rx="64" ry="8" fill="#e9d8bf" />
 
-            {/* handle */}
             <path d="M184 104 C220 104 220 150 176 150" fill="none" stroke="#fffaf2" strokeWidth="11" strokeLinecap="round" />
 
-            {/* cup */}
             <path d="M60 88 H184 V118 C184 156 158 182 122 182 C86 182 60 156 60 118 Z" fill="#fffaf2" />
             <ellipse cx="122" cy="88" rx="62" ry="13" fill="#fffaf2" />
             <ellipse cx="122" cy="89" rx="55" ry="9.5" fill="#8a5a3a" />
             <path d="M104 88 C112 82 122 86 122 92 C122 86 132 82 140 88 C136 94 128 96 122 98 C116 96 108 94 104 88Z" fill="#f3e3c8" opacity="0.9" />
 
-            {/* heart on the cup */}
             <path d="M122 156 C102 142 102 126 113 126 C118 126 121 129 122 131 C123 129 126 126 131 126 C142 126 142 142 122 156Z" fill="none" stroke="#b6885d" strokeWidth="3" strokeLinejoin="round" />
 
-            {/* beans */}
             <g fill="#452815">
               <g transform="translate(34 192) rotate(-28)">
                 <ellipse rx="10" ry="6.5" />
@@ -107,7 +101,6 @@ function Footer({ tone = 'white' }: FooterProps) {
         </div>
       </div>
 
-      {/* Main footer */}
       <div className="footer-main" id="contact">
         <div className="footer-brand">
           <Link to="/" className="footer-logo">

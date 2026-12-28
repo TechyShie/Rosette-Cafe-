@@ -27,7 +27,6 @@
 }
 @keyframes reservation-enter { from { opacity: 0; transform: translateY(15px); } }
 
-/* ---------- Header: espresso band with a coffee ring ---------- */
 .reservation-header {
   position: relative; overflow: hidden;
   padding: 26px 24px 18px;
@@ -55,7 +54,6 @@
 .reservation-dots span { width: 6px; height: 6px; border-radius: 9px; background: rgba(255, 250, 243, .25); transition: .25s; }
 .reservation-dots span.on { width: 18px; background: #dcae7c; }
 
-/* ---------- Body ---------- */
 .reservation-body { display: grid; gap: 16px; margin: 0; padding: 22px 24px 24px; }
 .reservation-body p { margin: 0; }
 .reservation-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }

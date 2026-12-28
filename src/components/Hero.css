@@ -1,4 +1,4 @@
-/* Hero and its content */
+
 .hero {
   position: relative;
   display: flex;
@@ -23,8 +23,6 @@
   max-width: 540px;
   color: var(--white);
 }
-
-
 
 .hero h1 {
   margin-bottom: 30px;
@@ -53,16 +51,6 @@
   align-items: center;
   gap: 14px;
 }
-
-
-
-
-
-
-
-
-
-
 
 .hero-caption {
   position: absolute;

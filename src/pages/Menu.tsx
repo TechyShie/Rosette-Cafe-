@@ -6,7 +6,7 @@ import "./MenuOrder.css";
 import { menuPages } from "../data/menuPages";
 import { menu } from "../data/menu";
 import MenuItemPreview from "../components/MenuItemPreview";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../context/useCart";
 import { formatPrice } from "../data/menu";
 
 type Direction = "forward" | "backward";
@@ -78,7 +78,6 @@ function Menu({ onItemClick }: MenuProps) {
     };
   }, []);
 
-  // Preload all page artwork.
   useEffect(() => {
     pages.forEach((page) => {
       const image = new Image();
@@ -88,7 +87,6 @@ function Menu({ onItemClick }: MenuProps) {
 
   const lastPage = pages.length - 1;
 
-  // Desktop spreads: [left, right].
   const spreads: (MenuPage | null)[][] = [[null, coverPage]];
 
   for (let i = 0; i < menuPages.length; i += 2) {
@@ -105,10 +103,6 @@ function Menu({ onItemClick }: MenuProps) {
   const canGoForward = isMobile
     ? activePage < lastPage
     : currentSpread < spreads.length - 1;
-
-  // ========================================
-  // ITEM PREVIEW
-  // ========================================
 
   const displayPreview = (
     itemId: string,
@@ -169,7 +163,6 @@ function Menu({ onItemClick }: MenuProps) {
     });
   };
 
-  // Measure the actual preview height after it renders.
   useLayoutEffect(() => {
     if (!activePreview || !previewRef.current) return;
 
@@ -257,10 +250,6 @@ function Menu({ onItemClick }: MenuProps) {
     setActivePreview(null);
   };
 
-  // ========================================
-  // PAGE NAVIGATION
-  // ========================================
-
   const triggerTurn = (nextDirection: Direction) => {
     const step = nextDirection === "forward" ? 1 : -1;
 
@@ -290,16 +279,11 @@ function Menu({ onItemClick }: MenuProps) {
     setPendingPage(null);
   };
 
-  // ========================================
-  // POINTER DRAGGING
-  // ========================================
-
   const handlePointerDown = (
     event: React.PointerEvent<HTMLDivElement>
   ) => {
     const target = event.target as HTMLElement;
 
-    // Leave interactions with hotspots, page edges and preview cards alone.
     if (
       target.closest(
         ".menu-hotspot, .menu-edge, .menu-item-preview"
@@ -338,10 +322,6 @@ function Menu({ onItemClick }: MenuProps) {
     dragStart.current = null;
   };
 
-  // ========================================
-  // KEYBOARD NAVIGATION
-  // ========================================
-
   const handleKeyDown = (
     event: React.KeyboardEvent<HTMLDivElement>
   ) => {
@@ -355,10 +335,6 @@ function Menu({ onItemClick }: MenuProps) {
       triggerTurn("backward");
     }
   };
-
-  // ========================================
-  // PAGE RENDERING
-  // ========================================
 
   const renderPage = (
     page: MenuPage,
@@ -433,7 +409,7 @@ function Menu({ onItemClick }: MenuProps) {
                 ) {
                   hidePreview();
                 } else {
-                  // Clicking opens the preview immediately.
+
                   cancelPreviewTimer();
                   cancelHideTimer();
 
@@ -451,10 +427,6 @@ function Menu({ onItemClick }: MenuProps) {
       )}
     </div>
   );
-
-  // ========================================
-  // PAGE TURNING LAYOUT
-  // ========================================
 
   const forward = direction === "forward";
 
@@ -511,10 +483,6 @@ function Menu({ onItemClick }: MenuProps) {
       : !rightOfTarget
         ? "menu-book--at-end"
         : "";
-
-  // ========================================
-  // RENDER
-  // ========================================
 
   return (
     <main className="menu-page">
@@ -596,7 +564,6 @@ function Menu({ onItemClick }: MenuProps) {
               </div>
             )}
 
-            {/* Item preview overlay */}
             {activePreview && !isTurning && (() => {
               const item = allMenuItems.find(
                 (menuItem) =>
@@ -619,7 +586,6 @@ function Menu({ onItemClick }: MenuProps) {
               ) : null;
             })()}
 
-            {/* Page navigation edges */}
             {canGoBack && (
               <button
                 type="button"

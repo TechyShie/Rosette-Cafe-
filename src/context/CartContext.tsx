@@ -1,38 +1,20 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from 'react';
+import { CartContext } from './CartContextValue';
+import type {
+  CartContextValue,
+  CartItemInput,
+  CartLine,
+} from './CartContextValue';
 
-export type CartLine = {
-  id: string;
-  name: string;
-  price: number;
-  quantity: number;
-};
-
-type CartItemInput = Pick<CartLine, 'id' | 'name' | 'price'>;
-
-type CartContextValue = {
-  lines: CartLine[];
-  count: number;
-  total: number;
-  isOpen: boolean;
-  addItem: (item: CartItemInput, quantity?: number) => void;
-  increment: (id: string) => void;
-  decrement: (id: string) => void;
-  removeItem: (id: string) => void;
-  clear: () => void;
-  openCart: () => void;
-  closeCart: () => void;
-};
+export type { CartLine } from './CartContextValue';
 
 const STORAGE_KEY = 'rosette-cart';
-const CartContext = createContext<CartContextValue | null>(null);
 
 function isCartLine(value: unknown): value is CartLine {
   if (typeof value !== 'object' || value === null) return false;
@@ -140,11 +122,4 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useCart() {
-  const context = useContext(CartContext);
-  if (!context) throw new Error('useCart must be used inside <CartProvider>');
-  return context;
 }

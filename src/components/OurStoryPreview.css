@@ -1,4 +1,4 @@
-/* OUR STORY PREVIEW */
+
 .story-preview {
   display: grid;
   grid-template-columns: 1fr 0.9fr;
@@ -8,7 +8,6 @@
   background: var(--cream);
 }
 
-/* STORY IMAGE */
 .story-image {
   position: relative;
   height: 350px;
@@ -39,7 +38,6 @@
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
-/* STORY CONTENT */
 .story-content {
   display: flex;
   flex-direction: column;
@@ -76,7 +74,6 @@
   margin-bottom: 11px;
 }
 
-/* STORY LINK */
 .story-link {
   display: inline-flex;
   align-items: center;
@@ -99,7 +96,6 @@
   color: var(--peru);
 }
 
-/* SIGNATURE */
 .story-signature {
   display: flex;
   flex-direction: column;
@@ -116,7 +112,6 @@
   font-size: 1.15rem;
 }
 
-/* TABLET */
 @media (max-width: 1000px) {
   .story-preview {
     gap: 30px;
@@ -132,7 +127,6 @@
   }
 }
 
-/* MOBILE */
 @media (max-width: 650px) {
   .story-preview {
     grid-template-columns: 1fr;
@@ -161,7 +155,6 @@
   }
 }
 
-/* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   .story-image img,
   .story-link {

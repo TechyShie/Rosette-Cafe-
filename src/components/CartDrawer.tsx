@@ -7,7 +7,7 @@ import {
   LuTrash2,
   LuX,
 } from 'react-icons/lu';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/useCart';
 import { formatPrice } from '../data/menu';
 import OrderReceipt, { type PlacedOrder } from './OrderReceipt';
 import './CartDrawer.css';

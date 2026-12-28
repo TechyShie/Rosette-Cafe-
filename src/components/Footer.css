@@ -1,4 +1,4 @@
-/* FOOTER: newsletter card straddling a dark coffee footer */
+
 .site-footer {
   --footer-band: var(--white);
   position: relative;
@@ -28,7 +28,6 @@
   border: 0;
 }
 
-/* Newsletter card */
 .footer-newsletter {
   position: relative;
   z-index: 2;
@@ -55,7 +54,7 @@
   display: block;
   width: min(100%, 250px);
   height: auto;
-  margin-top: -64px; /* lets the cup and steam pop out above the card */
+  margin-top: -64px;
   margin-bottom: -8px;
   filter: drop-shadow(0 10px 14px rgba(69, 40, 21, 0.18));
 }
@@ -89,7 +88,6 @@
   color: rgba(69, 40, 21, 0.85);
 }
 
-/* Pill input with the button inside */
 .newsletter-form {
   display: flex;
   max-width: 460px;
@@ -147,7 +145,6 @@
   color: rgba(69, 40, 21, 0.75);
 }
 
-/* Main footer grid */
 .footer-main {
   display: grid;
   grid-template-columns: 1.5fr 0.9fr 1.3fr 1.2fr;
@@ -258,7 +255,6 @@
   font-weight: 500;
 }
 
-/* Bottom bar */
 .footer-bottom {
   display: flex;
   align-items: center;
@@ -285,7 +281,6 @@
   color: var(--raffia);
 }
 
-/* Tablet */
 @media (max-width: 1000px) {
   .footer-main {
     grid-template-columns: 1fr 1fr;
@@ -297,7 +292,6 @@
   }
 }
 
-/* Mobile */
 @media (max-width: 700px) {
   .site-footer {
     padding: 60px 7% 0;

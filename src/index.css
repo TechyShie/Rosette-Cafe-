@@ -2,19 +2,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Rosette colour palette */
+
   --coffee: #452815;
   --peru: #73411F;
   --barley: #B6885D;
   --raffia: #E0C4A0;
   --champagne: #EBD2B8;
 
-  /* Additional neutrals */
   --cream: #F8F1E8;
   --white: #FFFCF8;
   --text: #38271D;
 
-  /* Typography */
   --font-heading: 'Cormorant Garamond', serif;
   --font-body: 'DM Sans', sans-serif;
 
@@ -36,6 +34,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
