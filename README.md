@@ -1,64 +1,54 @@
-# Rosette Café
+# Rosette Café ☕
 
-A website for a fictional café, built as a portfolio project.
+*A little slower, a little sweeter.*
 
-> **Demo only.** No real orders, payments or table bookings are made. Please don't enter real card or personal details.
+[**Visit the Live Website →**](https://rosette-cafe-eta.vercel.app/)
+
+## About
+
+Rosette Café is a fictional café website concept built as a frontend portfolio project, exploring the intersection of visual storytelling, creative design, and interactive web development.
+
+Inspired by the warmth and charm of a neighbourhood café, the project brings together an inviting visual identity and thoughtfully designed interactions to create a cohesive digital experience.
 
 ## Features
 
-- **Intro screen:** a coffee-pouring video that settles into the homepage hero. It plays once per browser tab and can be skipped.
-- **Homepage:** hero, menu highlights, Our Story preview, experience gallery, testimonials and location map.
-- **Menu:** a page-flip menu book with item previews.
-- **Cart and checkout:** add items, check out (payment is a placeholder) and get a receipt with the total.
-- **Table booking:** a short popup for date, time, guests and contact details.
-- **Our Story:** the café's story, values and a founder's letter.
+- **Immersive Homepage** – A welcoming introduction to the café, its story, menu highlights and atmosphere.
+- **Interactive Menu** – A custom illustrated, page-based menu with clickable items and hover previews.
+- **Shopping Cart** – Add items, manage quantities and view an interactive order summary.
+- **Reservation Interface** – A demonstration booking experience with date, guest and time-slot selection.
+- **Our Story** – A dedicated storytelling page with a vintage-inspired editorial design.
+- **Additional Details** – Custom loading screen, interactive location map and responsive layouts.
 
-## Built with
+## Built With
 
-React, TypeScript, Vite, React Router and plain CSS.
+- React 19 & TypeScript
+- Vite
+- React Router DOM
+- React Icons
+- Leaflet & React Leaflet
+- CSS
 
-## Run it locally
+## Getting Started
 
-You need Node.js and npm.
+Clone the repository and install its dependencies:
 
 ```bash
+git clone [YOUR_REPOSITORY_URL]
+cd rosette-cafe
 npm install
 npm run dev
 ```
 
-Then open the address shown in the terminal. To create a production build:
+To create a production build:
 
 ```bash
 npm run build
 ```
 
-## Project structure
+## Note
 
-```
-public/            images, logo, icons and the intro video
-src/
-  components/      reusable sections, each with its own CSS
-  context/         cart and reservation state
-  data/            menu content
-  pages/           Home, Menu and Our Story
-  App.tsx          routes and shared popups
-```
+The reservation interface is currently a frontend demonstration and is not connected to a live booking service.
 
-## Replaying the intro
+---
 
-Run this in the browser console, then refresh the homepage:
-
-```js
-sessionStorage.removeItem('rosette-intro-seen')
-```
-
-If you change the hero image or the intro video, update the `END_FRAME` numbers in `LoadingScreen.tsx` so the two still line up.
-
-## Security notes
-
-This is a front-end demo with no server. Before using it for a real business:
-
-- Check prices, orders and booking availability on a server.
-- Take payments through a payment provider, and keep its secret keys on the server.
-- Protect forms against spam.
-- Tell visitors how their personal details are used, and follow local data protection law.
+**Rosette Café** — A little corner of comfort.
